@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Yaren Yılmaz — Game Developer</title>
+<meta name="description" content="Yaren Yılmaz — Game Developer. Playable prototypes, gameplay systems, and multiplayer engineering. Explore shipped projects and get in touch." />
+<meta name="theme-color" content="#0a0b12" />
+<meta property="og:title" content="Yaren Yılmaz — Game Developer" />
+<meta property="og:description" content="Playable prototypes, gameplay systems, and multiplayer engineering." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c5cff'/%3E%3Ctext x='50' y='68' font-family='Arial' font-size='56' font-weight='700' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --bg:#0a0b12; --bg-2:#0f1120; --card:#12142a; --card-2:#171a33;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --txt:#eef1fb; --muted:#a2a9c4; --dim:#7b83a3;
+  --brand:#7c5cff; --brand-2:#37e0c8; --brand-3:#ff6ba6;
+  --glow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.45);
+  --radius:18px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(124,92,255,.28), transparent 60%),
+    radial-gradient(800px 460px at 100% 0%, rgba(55,224,200,.16), transparent 55%),
+    radial-gradient(700px 500px at 60% 120%, rgba(255,107,166,.14), transparent 60%);
+}
+.grid-bg{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px; mask-image:radial-gradient(1000px 700px at 50% -5%,#000,transparent 75%);}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line-2);
+  border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);
+  text-transform:uppercase;letter-spacing:.12em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 12px var(--brand-2);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;font-weight:600;
+  font-size:15px;cursor:pointer;border:1px solid transparent;transition:.2s transform,.2s box-shadow,.2s background}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#5b7cff);color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.4)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--txt)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* NAV */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,11,18,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Sora;font-weight:800;font-size:17px}
+.logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));box-shadow:0 6px 18px rgba(124,92,255,.5)}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:11px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.burger{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;color:var(--txt);cursor:pointer}
+
+/* HERO */
+.hero{padding:74px 0 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:800;margin:20px 0 18px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--brand-2),var(--brand) 55%,var(--brand-3));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 26px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.stats{display:flex;gap:30px;flex-wrap:wrap}
+.stat b{font-family:Sora;font-size:26px;font-weight:800;display:block}
+.stat span{font-size:13px;color:var(--dim)}
+.hero-card{border:1px solid var(--line);border-radius:22px;padding:22px;
+  background:linear-gradient(180deg,var(--card),var(--bg-2));box-shadow:var(--glow);position:relative;overflow:hidden}
+.hero-card .badge{position:absolute;top:16px;right:16px;font-size:11px;color:var(--brand-2);
+  border:1px solid rgba(55,224,200,.3);padding:4px 10px;border-radius:999px;background:rgba(55,224,200,.06)}
+.hc-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hc-row:last-child{border-bottom:0}
+.hc-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.25)}
+.hc-row b{font-family:Sora;font-size:14.5px}
+.hc-row span{font-size:12.5px;color:var(--dim)}
+
+/* SECTION */
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head .pill{margin-bottom:16px}
+.sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:16px}
+
+/* FILTER */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--txt);border-color:var(--brand)}
+.chip.active{background:linear-gradient(135deg,var(--brand),#5b7cff);color:#fff;border-color:transparent}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);
+  transition:.25s transform,.25s box-shadow,.25s border-color;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0d1a}
+.card .thumb video,.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,9,17,.7))}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(124,92,255,.85);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(124,92,255,.5);
+  opacity:0;transition:.2s}
+.card:hover .play{opacity:1}
+.play svg{width:22px;height:22px;margin-left:3px;fill:#fff}
+.tag-cat{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:rgba(10,11,18,.72);border:1px solid var(--line-2);color:var(--brand-2);letter-spacing:.06em;text-transform:uppercase}
+.card .body{padding:16px 17px 18px}
+.card .body h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.card .body p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:11px;color:var(--dim);border:1px solid var(--line);padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.02)}
+
+/* ABOUT / SKILLS */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about-card{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card)}
+.about-card p{color:var(--muted);margin:0 0 14px}
+.skill-group{margin-bottom:20px}
+.skill-group h4{font-family:Sora;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:9px}
+.skill-tags span{font-size:13px;padding:7px 13px;border-radius:10px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.03);font-weight:500}
+.skill-tags span:hover{border-color:var(--brand);color:var(--brand-2)}
+
+/* CONTACT */
+.contact-card{border:1px solid var(--line);border-radius:22px;padding:38px;
+  background:linear-gradient(160deg,var(--card-2),var(--bg-2));text-align:center;box-shadow:var(--glow)}
+.contact-card h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:12px}
+.contact-card p{color:var(--muted);max-width:480px;margin:0 auto 24px}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.socials{display:flex;gap:12px}
+.socials a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.03);transition:.18s}
+.socials a:hover{border-color:var(--brand);color:var(--brand-2);transform:translateY(-2px)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;
+  background:rgba(4,5,12,.86);backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.modal-in{max-width:min(920px,94vw);width:100%;background:var(--card);border:1px solid var(--line-2);
+  border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.modal-vid{background:#000;display:grid;place-items:center;max-height:72vh}
+.modal-vid video{width:100%;max-height:72vh;display:block}
+.modal-body{padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.modal-body h3{font-size:20px;margin-bottom:5px}
+.modal-body p{color:var(--muted);font-size:14px;margin:0}
+.modal-close{background:rgba(255,255,255,.06);border:1px solid var(--line-2);color:var(--txt);width:40px;height:40px;
+  border-radius:10px;cursor:pointer;font-size:20px;flex:none}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .two{grid-template-columns:1fr;gap:26px}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .burger{display:block}
+}
+@media(max-width:560px){
+  .proj-grid{grid-template-columns:1fr}
+  .stats{gap:20px}
+  .hero{padding:48px 0 20px}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">
+      <span class="mark">Y</span>
+      <span>Yaren Yılmaz<small>Game Developer</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#contact">Hire me</a>
+    </div>
+    <button class="burger" onclick="document.querySelector('.nav-links').style.display= (getComputedStyle(document.querySelector('.nav-links')).display==='none'?'flex':'none')">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Available for freelance & collab</span>
+        <h1>Games that feel<br><span class="grad">good to play.</span></h1>
+        <p class="lead">I'm Yaren — a game developer building playable prototypes, tight gameplay systems, and real-time multiplayer. From casual puzzles to tower defense and networked room systems, I ship things that run.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">View projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>7+</b><span>Shipped prototypes</span></div>
+          <div class="stat"><b>Real-time</b><span>Multiplayer systems</span></div>
+          <div class="stat"><b>2D · 3D</b><span>Gameplay & tools</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="badge">// now building</span>
+        <div class="hc-row"><div class="hc-ic">🎮</div><div><b>Gameplay engineering</b><span>Mechanics, controls, game feel</span></div></div>
+        <div class="hc-row"><div class="hc-ic">🌐</div><div><b>Multiplayer & netcode</b><span>Rooms, matchmaking, sync</span></div></div>
+        <div class="hc-row"><div class="hc-ic">🧩</div><div><b>Systems & tools</b><span>Reusable, clean architecture</span></div></div>
+        <div class="hc-row"><div class="hc-ic">✨</div><div><b>Polish & UX</b><span>UI, feedback, juice</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="pill">Selected work</span>
+        <h2>Projects &amp; prototypes</h2>
+        <p>Click any card to watch the gameplay. Filter by type to see what you're after.</p>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+      <div class="proj-grid" id="projects"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT + SKILLS -->
+  <section id="about">
+    <div class="wrap two">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:22px">
+          <span class="pill">About</span>
+          <h2>Building, shipping, iterating.</h2>
+        </div>
+        <div class="about-card">
+          <p>I design and build games end to end — from the first grey-box prototype to a polished, playable build. My focus is on <strong style="color:var(--txt)">game feel</strong>: responsive controls, clear feedback, and systems that hold up when players push on them.</p>
+          <p>I've built casual and puzzle games (2048, Bingo, Fluffy Run), 3D gameplay (Tower Defense, Fairy Hole), and the harder plumbing behind online play — a full <strong style="color:var(--txt)">multiplayer room system</strong> with matchmaking and state sync.</p>
+          <p>I care about clean architecture and reusable tooling, so each project ships faster than the last. Open to freelance work, collaborations, and full-time roles.</p>
+        </div>
+      </div>
+      <div id="skills" class="reveal">
+        <div class="sec-head" style="margin-bottom:22px">
+          <span class="pill">Toolbox</span>
+          <h2>Skills &amp; stack</h2>
+        </div>
+        <div class="about-card">
+          <div class="skill-group">
+            <h4>Engines &amp; Languages</h4>
+            <div class="skill-tags"><span>Unity</span><span>C#</span><span>JavaScript</span><span>C++</span><span>Python</span></div>
+          </div>
+          <div class="skill-group">
+            <h4>Gameplay</h4>
+            <div class="skill-tags"><span>2D &amp; 3D Systems</span><span>Physics</span><span>AI / Pathfinding</span><span>Game Feel</span><span>UI / UX</span></div>
+          </div>
+          <div class="skill-group">
+            <h4>Multiplayer</h4>
+            <div class="skill-tags"><span>Netcode</span><span>Rooms &amp; Matchmaking</span><span>State Sync</span><span>WebSockets</span></div>
+          </div>
+          <div class="skill-group">
+            <h4>Workflow</h4>
+            <div class="skill-tags"><span>Git</span><span>Prototyping</span><span>Optimization</span><span>Clean Architecture</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <span class="pill" style="margin-bottom:16px"><span class="dot"></span> Open to work</span>
+        <h2>Let's build something worth playing.</h2>
+        <p>Got a game, a prototype, or a system that needs building? Send over the idea and any references — I'll get back with next steps.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:yarenmyrx@gmail.com?subject=Game%20project%20inquiry">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            yarenmyrx@gmail.com
+          </a>
+          <button class="btn btn-ghost" onclick="copyEmail(this)">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© <span id="yr"></span> Yaren Yılmaz — Game Developer</div>
+    <div class="socials">
+      <a href="mailto:yarenmyrx@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+      </a>
+      <a href="https://github.com/" title="GitHub" aria-label="GitHub" id="ghlink">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-in">
+    <div class="modal-vid"><video id="modalVideo" controls playsinline></video></div>
+    <div class="modal-body">
+      <div><h3 id="modalTitle"></h3><p id="modalDesc"></p></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects=[
+  {file:"2048",title:"2048",cat:"Puzzle",desc:"Classic slide-and-merge puzzle rebuilt with smooth tile animation, swipe input, and score progression.",stack:["Unity","C#","2D"]},
+  {file:"bingo",title:"Bingo",cat:"Casual",desc:"Fast, colorful bingo game with card generation, number draws, and win detection.",stack:["Unity","C#","UI"]},
+  {file:"defense",title:"Tower Defense",cat:"Strategy",desc:"Wave-based tower defense with enemy pathing, upgradeable towers, and resource economy.",stack:["Unity","C#","AI"]},
+  {file:"fluffyrun",title:"Fluffy Run",cat:"Arcade",desc:"Endless runner with procedural obstacles, tight jump feel, and escalating speed.",stack:["Unity","C#","3D"]},
+  {file:"fairyhole",title:"Fairy Hole",cat:"Arcade",desc:"Absorb-and-grow arcade game — consume objects to scale up and clear the level.",stack:["Unity","C#","3D"]},
+  {file:"cat",title:"Cat",cat:"Casual",desc:"Vertical mobile-style casual game with playful character control and clean feedback.",stack:["Unity","C#","Mobile"]},
+  {file:"multiplayerroomsystem",title:"Multiplayer Room System",cat:"Multiplayer",desc:"A full networked room system: create/join rooms, matchmaking, player list, and real-time state sync.",stack:["Netcode","C#","WebSockets"]},
+];
+const cats=["All",...[...new Set(projects.map(p=>p.cat))]];
+const grid=document.getElementById("projects");
+const filterBox=document.getElementById("filters");
+let active="All";
+
+cats.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="chip"+(c==="All"?" active":""); b.textContent=c;
+  b.onclick=()=>{active=c;[...filterBox.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");render();};
+  filterBox.appendChild(b);
+});
+
+function render(){
+  grid.innerHTML="";
+  projects.filter(p=>active==="All"||p.cat===active).forEach(p=>{
+    const card=document.createElement("article");
+    card.className="card reveal in";
+    card.innerHTML=`
+      <div class="thumb">
+        <span class="tag-cat">${p.cat}</span>
+        <video muted loop playsinline preload="metadata" poster="${p.file}.jpg">
+          <source src="${p.file}.mp4#t=0.1" type="video/mp4">
+        </video>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="body">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join("")}</div>
+      </div>`;
+    const v=card.querySelector("video");
+    card.addEventListener("mouseenter",()=>{v.play().catch(()=>{})});
+    card.addEventListener("mouseleave",()=>{v.pause();v.currentTime=0.1});
+    card.addEventListener("click",()=>openModal(p));
+    grid.appendChild(card);
+  });
+}
+render();
+
+const modal=document.getElementById("modal");
+const mv=document.getElementById("modalVideo");
+function openModal(p){
+  document.getElementById("modalTitle").textContent=p.title;
+  document.getElementById("modalDesc").textContent=p.desc;
+  mv.src=`${p.file}.mp4`; mv.poster=`${p.file}.jpg`;
+  modal.classList.add("open"); mv.play().catch(()=>{});
+  document.body.style.overflow="hidden";
+}
+function closeModal(){modal.classList.remove("open");mv.pause();mv.src="";document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+function copyEmail(btn){
+  navigator.clipboard.writeText("yarenmyrx@gmail.com").then(()=>{
+    const t=btn.textContent;btn.textContent="Copied ✓";setTimeout(()=>btn.textContent=t,1600);
+  });
+}
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
